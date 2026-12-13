@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday Gift Animation</title>
+<meta name="claude:search" content="A pink grid birthday e-card that animates in sequence: bunting drops, Happy Birthday letters appear one by one with a pink particle trail, a party hat lands, a bear in a circle and balloons rise, a date pill grows from a line. Click to open a letter card with typed message and hearts following the cursor. Plays a soft music-box tune.">
+<link href="https://fonts.googleapis.com/css2?family=Coiny&family=Nerko+One&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbe6e6;--grid:rgba(240,130,140,.16);--coral:#f4727f;--ink:#1f1a1c;--cream:#faf3df;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a2a2e;--grid:rgba(255,160,170,.1)}}
+:root[data-theme="dark"]{--bg:#3a2a2e;--grid:rgba(255,160,170,.1)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{overflow:hidden;background:var(--bg);font-family:'Nerko One',cursive;color:var(--ink);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:30px 30px}
+#blob{position:fixed;right:-60px;bottom:-60px;width:190px;height:190px;background:var(--coral);z-index:1;
+ border-radius:46% 54% 40% 60%/55% 45% 55% 45%;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08) rotate(12deg)}}
+.flag{position:fixed;top:0;width:34px;height:46px;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;transform-origin:50% 0;
+ animation:flagIn .5s cubic-bezier(.3,1.5,.5,1) both,sway 3s ease-in-out infinite}
+@keyframes flagIn{from{opacity:0;translate:0 -60px;scale:1 .1}}
+@keyframes sway{50%{rotate:6deg}}
+#view{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;z-index:4}
+#view>*{position:absolute}
+/* title */
+.row{left:0;width:600px;text-align:center;font-family:'Coiny',cursive;line-height:1;white-space:nowrap}
+.L{display:inline-block;position:relative;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;text-shadow:4px 5px 0 var(--ink);opacity:0;transform:scale(.3) translateY(-20px)}
+.L.on{animation:letter .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes letter{to{opacity:1;transform:none}}
+.L::before{content:"";position:absolute;inset:-4px -2px;background:rgba(255,255,255,.65);border-radius:8px;opacity:0;z-index:-1}
+.L.on::before{animation:ghost .5s ease-out}
+@keyframes ghost{0%{opacity:1}100%{opacity:0}}
+#r1{top:188px;font-size:80px;color:#fff}
+#r2{top:262px;font-size:90px;color:var(--coral)}
+#hat{left:392px;top:150px;width:70px;opacity:0;transform-origin:50% 100%}
+#hat.on{animation:hatIn 1s cubic-bezier(.3,1.5,.5,1) forwards,hatWob 2.4s 1s ease-in-out infinite}
+@keyframes hatIn{from{opacity:0;translate:0 -260px;rotate:-40deg}to{opacity:1;translate:0 0;rotate:14deg}}
+@keyframes hatWob{0%,100%{rotate:14deg}50%{rotate:5deg}}
+#hat path.c{animation:hatCol 1.2s .2s forwards;fill:#2a3947}
+@keyframes hatCol{to{fill:var(--coral)}}
+/* date pill */
+#pill{left:170px;top:402px;width:260px;height:3px;background:var(--ink);opacity:0;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:25px;color:var(--ink);overflow:hidden;border:0}
+#pill.line{animation:lineIn .45s ease-out forwards}
+@keyframes lineIn{from{opacity:1;width:0;left:300px}to{opacity:1;width:260px;left:170px}}
+#pill.grow{opacity:1;animation:pillGrow .45s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes pillGrow{from{height:3px}to{height:40px;background:var(--coral);box-shadow:inset 0 0 0 3px var(--ink)}}
+#pill i{font-style:normal;color:var(--ink);font-size:18px}
+#click{left:234px;top:468px;padding:2px 22px;border-radius:30px;border:3px solid var(--ink);background:#e8445a;color:#fff;font:inherit;font-size:21px;cursor:pointer;opacity:0;transform:scale(.2)}
+#click.on{animation:letter .5s cubic-bezier(.3,1.7,.5,1) forwards,pulse 1.6s 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+/* right scene */
+#circ{left:728px;top:210px;width:340px;height:340px;border:5px solid var(--ink);border-radius:50%;background:var(--cream);overflow:visible;translate:0 700px}
+#circ.on{animation:rise 1.1s cubic-bezier(.2,1.3,.4,1) forwards,bob 3.4s 1.2s ease-in-out infinite}
+@keyframes rise{to{translate:0 0}}
+@keyframes bob{50%{translate:0 -12px}}
+#circ svg.b{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:50%}
+#head{transform-origin:100px 118px;animation:tilt 3s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(4deg)}}
+#bub{right:-24px;top:34px;left:auto;width:62px;height:52px;background:#2d2547;border:4px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:#f2a0c0;font-size:26px;animation:pulse 1.2s infinite;position:absolute}
+#nm{left:50%;bottom:-24px;translate:-50% 0;padding:0 24px;border:4px solid var(--ink);border-radius:30px;background:var(--coral);font-size:26px;white-space:nowrap;position:absolute;opacity:0}
+#nm.on{animation:letter .5s cubic-bezier(.3,1.7,.5,1) forwards}
+.bal{width:62px;translate:0 800px}
+.bal.on{animation:rise 1.4s cubic-bezier(.2,1.2,.4,1) forwards,flo 5s 1.4s ease-in-out infinite}
+@keyframes flo{50%{translate:0 -22px;rotate:4deg}}
+#smile{left:508px;top:496px;width:72px;opacity:0;transform:scale(.1)}
+#smile.on{animation:letter .6s cubic-bezier(.3,1.8,.5,1) forwards,hop 2s 1s ease-in-out infinite}
+@keyframes hop{50%{translate:0 -10px}}
+#dial{left:1160px;top:218px;width:64px;height:64px;border-radius:50%;border:4px solid var(--ink);background:#b3404f;opacity:0;display:grid;place-items:center;color:var(--coral);font-size:24px}
+#dial::after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dotted var(--ink)}
+#dial.on{animation:letter .5s cubic-bezier(.3,1.8,.5,1) forwards,spin 12s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.sp{font-size:22px;opacity:0;transform:scale(0)}
+.sp.on{animation:letter .5s forwards,tw 2s .5s infinite}
+@keyframes tw{50%{scale:.4;rotate:90deg}}
+/* modal */
+#ov{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(55,45,48,.55);backdrop-filter:blur(1.5px) grayscale(.5)}
+#ov.on{display:grid;animation:fade .4s}
+@keyframes fade{from{opacity:0}}
+#card{position:relative;width:min(880px,100%);background:var(--cream);border:10px solid #fff;border-radius:26px;padding:18px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:cardIn .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes cardIn{from{opacity:0;transform:scale(.55) translateY(-40px)}}
+#x{position:absolute;right:-18px;top:-18px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+#to{text-align:center;font-family:'Dancing Script',cursive;font-size:34px;height:44px}
+#to b{color:#ff1f3f;display:inline-block;animation:pulse 1s infinite}
+#cb{display:grid;grid-template-columns:1fr 2px 1.1fr;gap:22px;margin-top:6px}
+#pic{background:#ffa9c8;aspect-ratio:1;max-height:310px;display:grid;place-items:center;opacity:0;transform:scale(.7)}
+#pic svg{width:92%}
+#dv{background:#d9ccb8;transform:scaleY(0);transform-origin:top;animation:grow .8s .3s forwards}
+@keyframes grow{to{transform:none}}
+#rt{position:relative;min-height:260px}
+#peng{width:150px;margin:0 auto -8px;display:block;opacity:0;transform:translateY(20px)}
+.in{animation:letter .7s cubic-bezier(.3,1.4,.5,1) forwards}
+.rule{border-top:2px dashed #6b5a4a;margin:4px 0}
+#msg{font-family:'Dancing Script',cursive;font-size:21px;line-height:1.45;min-height:140px;color:#2b2320}
+#mute{position:absolute;right:4px;bottom:0;background:none;border:0;font-size:22px;cursor:pointer;opacity:.7}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media(max-width:720px){#cb{grid-template-columns:1fr}#dv{display:none}#pic{max-height:190px}}
+</style>
+</head>
+<body>
+<div id="blob"></div>
+<div id="view">
+ <div class="row" id="r1" style="left:0"></div>
+ <div class="row" id="r2"></div>
+ <svg id="hat" viewBox="0 0 70 76"><path class="c" d="M35 6 L62 68 H8Z" stroke="#1f1a1c" stroke-width="5" stroke-linejoin="round"/><path d="M20 44 L50 44" stroke="#fff" stroke-width="4" opacity=".6"/><circle cx="35" cy="6" r="7" fill="#1f1a1c"/></svg>
+ <div id="pill"><i>&#9733;</i><span id="dt"></span><i>&#9733;</i></div>
+ <button id="click">Click here &#127873;</button>
+
+ <div id="circ">
+  <svg class="b" viewBox="0 0 200 200"><ellipse cx="100" cy="176" rx="70" ry="14" fill="#b9d2e6"/>
+   <g stroke="#1f1a1c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="100" cy="150" rx="38" ry="34" fill="#6f7a9c"/><ellipse cx="100" cy="156" rx="22" ry="22" fill="#cfd5e6" stroke="none"/>
+    <ellipse cx="66" cy="152" rx="11" ry="8" fill="#6f7a9c"/><ellipse cx="134" cy="152" rx="11" ry="8" fill="#6f7a9c"/>
+    <g id="head"><circle cx="64" cy="66" r="17" fill="#6f7a9c"/><circle cx="136" cy="66" r="17" fill="#6f7a9c"/>
+     <ellipse cx="100" cy="100" rx="50" ry="44" fill="#6f7a9c"/><ellipse cx="100" cy="114" rx="20" ry="14" fill="#cfd5e6" stroke="none"/>
+     <path d="M72 96 Q80 88 88 96M112 96 Q120 88 128 96" fill="none"/><ellipse cx="100" cy="106" rx="6" ry="4" fill="#1f1a1c"/>
+     <circle cx="70" cy="110" r="7" fill="#f4a0b0" stroke="none"/><circle cx="130" cy="110" r="7" fill="#f4a0b0" stroke="none"/>
+     <path d="M86 56 l6 -10 l8 8 l8 -8 l6 10Z" fill="#f4727f"/></g></g></svg>
+  <div id="bub">&#10084;</div>
+  <div id="nm">&#9829; Aradhya! &#9829;</div>
+ </div>
+ <svg class="bal" id="b1" style="left:672px;top:130px" viewBox="0 0 62 130"><ellipse cx="31" cy="40" rx="26" ry="34" fill="#f8a0a6" stroke="#1f1a1c" stroke-width="4"/><path d="M31 74 C22 96 40 108 30 126" fill="none" stroke="#1f1a1c" stroke-width="3"/></svg>
+ <svg class="bal" id="b2" style="left:1060px;top:330px;width:74px" viewBox="0 0 62 130"><ellipse cx="31" cy="40" rx="26" ry="34" fill="#f4727f" stroke="#1f1a1c" stroke-width="4"/><path d="M31 74 C22 96 40 108 30 126" fill="none" stroke="#1f1a1c" stroke-width="3"/></svg>
+ <svg id="smile" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="#fff" stroke="#1f1a1c" stroke-width="4"/><path d="M24 28 v6 M48 28 v6" stroke="#1f1a1c" stroke-width="5" stroke-linecap="round"/><path d="M20 42 Q36 58 52 42" fill="none" stroke="#1f1a1c" stroke-width="4" stroke-linecap="round"/></svg>
+ <div id="dial">&#9829;</div>
+ <span class="sp" style="left:80px;top:300px">&#10022;</span><span class="sp" style="left:610px;top:130px">&#10022;</span>
+ <span class="sp" style="left:1120px;top:170px">&#10033;</span><span class="sp" style="left:70px;top:600px">&#10033;</span>
+ <span class="sp" style="left:560px;top:640px">&#10022;</span><span class="sp" style="left:880px;top:90px">&#10022;</span>
+</div>
+
+<div id="ov"><div id="card">
+ <button id="x" aria-label="Close">&times;</button>
+ <div id="to"></div>
+ <div id="cb"><div id="pic"></div><div id="dv"></div>
+  <div id="rt"><div id="peng"></div><div class="rule"></div><div class="rule"></div><p id="msg"></p>
+  <button id="mute" title="Music">&#128266;</button></div></div>
+</div></div>
+<canvas id="cv"></canvas>
+
+<script>
+const $=id=>document.getElementById(id);
+const MESSAGE="You are a very special girl. Today, I wish you all the best, lots of health, and lots of joy. I always hope we will celebrate many more birthdays like this together. Happy birthday to you. \u2665";
+const DATE="15 Dec 2026";
+// ---------- scale the 1280x720 stage ----------
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*(innerWidth<720?1.0:1);const v=$('view');
+ v.style.transform=`scale(${s}) translate(-50%,-50%)`;v.style.left='50%';v.style.top='50%';}
+addEventListener('resize',fit);fit();
+// ---------- bunting ----------
+function bunting(x0,x1,dir){const n=11;for(let i=0;i<n;i++){const t=i/(n-1);const x=x0+(x1-x0)*t;
+ const y=-6+dir*0+Math.sin(Math.PI*t)*14;const f=document.createElement('div');f.className='flag';
+ f.style.left=`calc(${x}vw - 17px)`;f.style.top=y+'px';f.style.background=i%2?'#f9a0a8':'#e8566a';
+ f.style.rotate=((t-.5)*(dir)*14)+'deg';f.style.animationDelay=(.5+i*.07)+'s,'+(i*.3)+'s';document.body.appendChild(f)}}
+bunting(0,40,1);bunting(60,100,-1);
+// ---------- particles ----------
+const cv=$('cv'),g=cv.getContext('2d');let P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
+function spawn(x,y,o){P.push(Object.assign({x,y,vx:0,vy:0,life:2,age:0,s:3,c:'#f06292',heart:false,gy:0},o))}
+function heartPath(x,y,s){g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x-s,y-s*.4,x-s*.3,y-s,x,y-s*.45);g.bezierCurveTo(x+s*.3,y-s,x+s,y-s*.4,x,y+s*.35);g.fill()}
+function loop(){g.clearRect(0,0,cv.width,cv.height);
+ P=P.filter(p=>(p.age+=1/60)<p.life);
+ for(const p of P){p.vy+=p.gy/60;p.x+=p.vx;p.y+=p.vy;g.globalAlpha=Math.max(0,1-p.age/p.life)*.9;g.fillStyle=p.c;
+  if(p.heart)heartPath(p.x,p.y,p.s);else{g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.fill()}}
+ requestAnimationFrame(loop)}loop();
+const COL=['#f06292','#ff4d79','#f8a0b8','#d81b60','#ff8aa5'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+// dust trail that follows each revealed letter
+function trail(el){const r=el.getBoundingClientRect();
+ for(let i=0;i<14;i++)setTimeout(()=>spawn(r.right,r.top+r.height*rnd(.4,.7),{vx:rnd(.6,1.8),vy:rnd(-.25,.25),s:rnd(1.2,2.6),c:COL[i%5],life:rnd(2,3.5)}),i*40)}
+// ambient floaty dots
+let amb;function ambient(on){clearInterval(amb);if(on)amb=setInterval(()=>spawn(rnd(0,innerWidth),rnd(0,innerHeight*.7),{vx:rnd(-.2,.2),vy:rnd(-.15,.1),s:rnd(1.2,2.8),c:COL[(Math.random()*5)|0],life:rnd(3,6),heart:Math.random()<.4}),140)}
+// cursor hearts (like the original herzle script)
+let lastH=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-lastH<45)return;lastH=n;
+ spawn(e.clientX,e.clientY,{heart:true,s:rnd(5,10),c:COL[(Math.random()*5)|0],vx:rnd(-.5,.5),vy:rnd(-.3,.3),gy:rnd(30,70),life:rnd(1.2,2.2)})});
+function rain(n){for(let i=0;i<n;i++)setTimeout(()=>spawn(rnd(0,innerWidth),-10,{heart:true,s:rnd(5,11),c:COL[i%5],vx:rnd(-.4,.4),vy:rnd(1,2.2),gy:20,life:rnd(3,5)}),i*70)}
+// ---------- intro timeline ----------
+const L1=[...'Happy'],L2=[...'Birthday'];
+for(const [id,arr] of [['r1',L1],['r2',L2]])arr.forEach(c=>{const s=document.createElement('span');s.className='L';s.textContent=c;$(id).appendChild(s)});
+const at=(ms,fn)=>setTimeout(fn,ms);
+const letters=[...document.querySelectorAll('.L')];
+letters.forEach((el,i)=>at(1700+i*210+(i>4?250:0),()=>{el.classList.add('on');trail(el)}));
+at(4900,()=>$('hat').classList.add('on'));
+at(5000,()=>ambient(true));
+at(5400,()=>$('b1').classList.add('on'));
+at(5800,()=>$('circ').classList.add('on'));
+at(6700,()=>$('b2').classList.add('on'));
+at(8000,()=>$('pill').classList.add('line'));
+at(8500,()=>{$('pill').classList.remove('line');$('pill').classList.add('grow')});
+at(9000,()=>typeTo($('dt'),DATE,90));
+at(9900,()=>$('nm').classList.add('on'));
+at(10700,()=>$('smile').classList.add('on'));
+document.querySelectorAll('.sp').forEach((s,i)=>at(10300+i*220,()=>s.classList.add('on')));
+at(11000,()=>$('dial').classList.add('on'));
+at(11800,()=>$('click').classList.add('on'));
+let T;function typeTo(el,txt,ms,done){clearInterval(T);el.textContent='';let i=0;const k=setInterval(()=>{el.textContent+=txt[i++];if(i>=txt.length){clearInterval(k);done&&done()}},ms);return k}
+// ---------- card art ----------
+const bear=`<svg viewBox="0 0 200 200"><g stroke="#3b2418" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="52" cy="48" r="24" fill="#b5735a"/><circle cx="148" cy="48" r="24" fill="#b5735a"/><path d="M60 150 Q55 195 100 195 Q145 195 140 150Z" fill="#b5735a"/>
+<ellipse cx="100" cy="90" rx="62" ry="54" fill="#b5735a"/><ellipse cx="72" cy="112" rx="14" ry="10" fill="#e0a08a" stroke="none"/><ellipse cx="128" cy="112" rx="14" ry="10" fill="#e0a08a" stroke="none"/>
+<circle cx="76" cy="84" r="4" fill="#3b2418"/><circle cx="124" cy="84" r="4" fill="#3b2418"/><path d="M92 100 Q100 108 108 100" fill="none"/>
+<ellipse cx="40" cy="150" rx="16" ry="12" fill="#b5735a"><animate attributeName="cy" values="150;138;150" dur=".9s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="160" cy="150" rx="16" ry="12" fill="#b5735a"><animate attributeName="cy" values="150;138;150" dur=".9s" repeatCount="indefinite"/></ellipse></g>
+<g fill="#ff1f3f" stroke="#3b2418" stroke-width="5" stroke-linejoin="round">${[[48,150],[78,168],[112,170],[146,152]].map(([x,y],i)=>`<path transform="translate(${x} ${y})" d="M0 8 C-18 -6 -10 -20 0 -10 C10 -20 18 -6 0 8Z"><animateTransform attributeName="transform" type="translate" values="${x} ${y};${x} ${y-8};${x} ${y}" dur=".9s" begin="${i*.1}s" repeatCount="indefinite"/></path>`).join('')}</g></svg>`;
+const peng=`<svg viewBox="0 0 160 150" style="width:100%"><g stroke="#2f5a55" stroke-width="3" stroke-linejoin="round"><ellipse cx="80" cy="95" rx="38" ry="44" fill="#7fc4bd"/><ellipse cx="80" cy="105" rx="24" ry="32" fill="#f4efe4" stroke="none"/><circle cx="68" cy="68" r="3.5" fill="#2f5a55"/><circle cx="92" cy="68" r="3.5" fill="#2f5a55"/><path d="M74 76 L86 76 L80 86Z" fill="#f2a24a"/><path d="M62 52 L80 14 L98 52Z" fill="#f2a24a"/>
+<path d="M44 90 L22 60" fill="none" stroke-linecap="round" stroke-width="7"><animate attributeName="d" values="M44 90 L22 60;M44 90 L26 80;M44 90 L22 60" dur=".8s" repeatCount="indefinite"/></path>
+<path d="M116 90 L138 60" fill="none" stroke-linecap="round" stroke-width="7"><animate attributeName="d" values="M116 90 L138 60;M116 90 L134 80;M116 90 L138 60" dur=".8s" repeatCount="indefinite"/></path>
+<path d="M62 136 h16 M84 136 h16" stroke="#f2a24a" stroke-width="6" stroke-linecap="round"/></g>
+${[[20,20,'#e85d6a'],[40,6,'#f2a24a'],[130,14,'#7fc4bd'],[112,4,'#e85d6a'],[146,40,'#f2a24a'],[10,50,'#7fc4bd'],[100,30,'#f2a24a']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="7" height="11" rx="2" fill="${c}"><animateTransform attributeName="transform" type="translate" values="0 0;0 18;0 0" dur="${1.3+i*.2}s" repeatCount="indefinite"/></rect>`).join('')}</svg>`;
+$('pic').innerHTML=bear;$('peng').innerHTML=peng;
+// ---------- open / close ----------
+let rainT,typeK;
+$('click').onclick=()=>{startMusic();$('ov').classList.add('on');
+ ['pic','peng'].forEach(i=>{$(i).classList.remove('in');$(i).style.animationDelay=''});
+ $('to').innerHTML='';$('msg').textContent='';
+ rain(34);rainT=setInterval(()=>rain(8),2200);
+ at(900,()=>{$('to').innerHTML='<span id="tt"></span> <b>&#10084;</b>';typeK=typeTo($('tt'),'To you',110)});
+ at(2300,()=>{$('pic').classList.add('in');$('peng').classList.add('in');$('peng').style.animationDelay='.25s'});
+ at(3600,()=>{typeK=typeTo($('msg'),MESSAGE,55)})};
+function close(){$('ov').classList.remove('on');clearInterval(rainT);clearInterval(T)}
+$('x').onclick=close;$('ov').addEventListener('click',e=>{if(e.target===$('ov'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// ---------- music (soft music-box loop; see note for your own track) ----------
+let ctx,master,on=true,playing=false,step=0;
+const N={C3:130.8,F3:174.6,G3:196,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,G5:784,F4:349.2};
+const mel=['E5','G5','E5','C5','D5','E5','D5','G4','C5','E5','D5','C5','B4','D5','C5',0,'A4','C5','E5','C5','F4','A4','C5','A4','G4','B4','D5','B4','C5','E5','G5',0];
+const bass=['C3','C3','C3','C3','F3','F3','G3','C3'];
+function tone(f,t,d,v,ty='sine'){const o=ctx.createOscillator(),gn=ctx.createGain();o.type=ty;o.frequency.value=f;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gn);gn.connect(master);o.start(t);o.stop(t+d+.05)}
+function tick(){if(!playing)return;const t=ctx.currentTime+.05,n=mel[step%mel.length];if(n){tone(N[n],t,.9,.16);tone(N[n]*2,t,.4,.04)}
+ if(step%2===0)tone(N[bass[(step/2)%bass.length]]*2,t,.8,.1,'triangle');step++;setTimeout(tick,300)}
+function startMusic(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=on?1:0;master.connect(ctx.destination)}ctx.resume();if(!playing){playing=true;tick()}}
+$('mute').onclick=()=>{on=!on;if(master)master.gain.value=on?1:0;$('mute').innerHTML=on?'&#128266;':'&#128263;'};
+addEventListener('pointerdown',startMusic,{once:true});
+</script>
+</body>
+</html>
